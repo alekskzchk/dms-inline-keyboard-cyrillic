@@ -37,7 +37,8 @@ var rows = {
             {k: "char", l: "7", s: "&", c: 8}, {k: "char", l: "8", s: "*", c: 9},
             {k: "char", l: "9", s: "(", c: 10}, {k: "char", l: "0", s: ")", c: 11},
             {k: "char", l: "-", s: "_", c: 12}, {k: "char", l: "=", s: "+", c: 13},
-            {k: "key", l: "Backspace", c: 14, w: 2, shift: {l: "Del", c: 111}},
+            // 75% 上按住 Shift 不改语义：就是退格，不用变成 Del
+            {k: "key", l: "Backspace", c: 14, w: 2},
             {k: "key", l: "Home", c: 102}
         ],
         // QWERTY + 右列 PgUp
