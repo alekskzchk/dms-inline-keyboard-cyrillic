@@ -105,7 +105,7 @@ Item {
             return "no-permission";
 
         // 白名单：只放设置页真实存在的标量项。动作表、队列、运行时位置都不属于「设置项」
-        const writable = ["alwaysShowPreedit", "autoShow", "avoidWindows", "bgOpacity", "blockTtySwitch", "borderWidth", "debugMode", "defaultFloating", "dockFillWidth", "escSwap", "keyOpacity", "longPressNote", "modifierMode", "repeatInterval", "specialKeyStyle", "tooltips", "winKeyCustomIcon", "winKeyStyle"];
+        const writable = ["alwaysShowPreedit", "autoShow", "collapseToMinimize", "avoidWindows", "bgOpacity", "blockTtySwitch", "borderWidth", "debugMode", "defaultFloating", "dockFillWidth", "escSwap", "keyOpacity", "longPressNote", "modifierMode", "repeatInterval", "specialKeyStyle", "tooltips", "winKeyCustomIcon", "winKeyStyle"];
         if (!writable.includes(key))
             return "blocked-key";
 

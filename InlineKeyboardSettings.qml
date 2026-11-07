@@ -377,6 +377,14 @@ PluginSettings {
         slotColor: SettingsMetrics.paneColor
 
         PluginSettingRow {
+            settingKey: "collapseToMinimize"
+            pluginRoot: root
+            defaultValue: false
+            text: I18n.trFor("inlineKeyboard", "Collapse button minimizes")
+            description: I18n.trFor("inlineKeyboard", "The bottom-bar collapse button shrinks the keyboard to the floating button instead of closing it.")
+        }
+
+        PluginSettingRow {
             settingKey: "tooltips"
             pluginRoot: root
             defaultValue: true

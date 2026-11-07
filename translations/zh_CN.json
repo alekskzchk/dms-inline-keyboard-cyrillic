@@ -83,6 +83,9 @@
   "Clipboard": {
     "Clipboard": "剪贴板"
   },
+  "Collapse button minimizes": {
+    "Collapse button minimizes": "收起按钮改为最小化"
+  },
   "Collapse candidates": {
     "Collapse candidates": "收起候选"
   },
@@ -281,6 +284,9 @@
   "Minimize": {
     "Minimize": "最小化"
   },
+  "Minimize keyboard": {
+    "Minimize keyboard": "最小化键盘"
+  },
   "Misc": {
     "Misc": "杂项"
   },
@@ -430,6 +436,9 @@
   },
   "Tap to toggle, double-tap to lock": {
     "Tap to toggle, double-tap to lock": "单击切换、双击锁定（300 毫秒内）"
+  },
+  "The bottom-bar collapse button shrinks the keyboard to the floating button instead of closing it.": {
+    "The bottom-bar collapse button shrinks the keyboard to the floating button instead of closing it.": "底栏的收起按钮把键盘收到浮动小圆按钮，而不是直接关闭。"
   },
   "These combinations switch to a TTY at the kernel level, so the compositor cannot stop them. Keep this on unless you need to reach a TTY from the keyboard.": {
     "These combinations switch to a TTY at the kernel level, so the compositor cannot stop them. Keep this on unless you need to reach a TTY from the keyboard.": "这些组合键由内核直接切换到虚拟终端，合成器拦不住。除非需要从键盘进 TTY，否则保持开启。"

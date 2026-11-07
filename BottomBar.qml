@@ -46,12 +46,17 @@ Item {
         anchors.leftMargin: controller.pad
         anchors.verticalCenter: parent.verticalCenter
         buttonSize: handleBar.endBtn
-        iconName: "expand_more"
+        // 收起 / 最小化两种语义，图标跟着区分
+        iconName: controller.collapseToMinimize ? "minimize" : "expand_more"
         iconSize: handleBar.endIcon
         iconColor: controller.fg
         backgroundColor: "transparent"
         stateColor: controller.fg
-        tooltipText: controller.tooltips ? I18n.trFor("inlineKeyboard", "Collapse keyboard") : ""
+        tooltipText: controller.tooltips
+            ? (controller.collapseToMinimize
+                ? I18n.trFor("inlineKeyboard", "Minimize keyboard")
+                : I18n.trFor("inlineKeyboard", "Collapse keyboard"))
+            : ""
 
         function tapAt() {
             controller.quickAction("close");

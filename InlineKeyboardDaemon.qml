@@ -108,6 +108,8 @@ PluginComponent {
     readonly property alias imAsciiMode: fcitxBridge.isAsciiMode
     // 键盘内始终显示预编辑（不因应用自己渲染了 preedit 就隐藏）
     readonly property bool alwaysShowPreedit: root.pluginData && root.pluginData.alwaysShowPreedit !== undefined ? root.pluginData.alwaysShowPreedit : false
+    // 底栏收起按钮的行为：false = 直接收起键盘，true = 收到小圆按钮
+    readonly property bool collapseToMinimize: root.pluginData && root.pluginData.collapseToMinimize !== undefined ? root.pluginData.collapseToMinimize : false
     // 预编辑是否由应用自己画（fcitx5 的 clientPreedit 非空）。
     // 应用自己把拼音串画进输入框时（embedded），键盘就不再重复显示。
     readonly property bool fcitxPreeditEmbedded: !root.alwaysShowPreedit && fcitxBridge.preeditEmbedded
@@ -131,7 +133,11 @@ PluginComponent {
     // 新增内置动作只需要在 actions.js 里加一条（带 kind: "builtin"）再加上这里的函数，两边名字对上就行。
     readonly property var builtinHandlers: ({
         "close": function() {
-            root.hideKeyboard();
+            // 设置开启时收到小圆按钮，否则照旧收起
+            if (root.collapseToMinimize)
+                root.minimizeKeyboard();
+            else
+                root.hideKeyboard();
         },
         "float": function() {
             root.toggleFloating();
