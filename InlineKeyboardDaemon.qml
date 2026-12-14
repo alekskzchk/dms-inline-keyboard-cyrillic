@@ -968,7 +968,9 @@ PluginComponent {
                 continue;
             keyRouter.injectKey(code, ch, "char");
         }
-        root.typedWord = word;
+        // После выбора слова сразу пробел, как в телефонных клавиатурах: слово закончено, следующее начинается с чистого листа
+        keyRouter.injectKey(57, "space", "space");
+        root.typedWord = "";
     }
 
     function reloadSettings() {
@@ -2180,6 +2182,14 @@ PluginComponent {
 
         function debugTap(target: string, a: string, b: int) : string {
             return root.debugIpc("debugTap", [target, a, b]);
+        }
+
+        function debugAutocomplete() : string {
+            return root.debugIpc("debugAutocomplete", []);
+        }
+
+        function debugSelectCandidate(index: int) : string {
+            return root.debugIpc("debugSelectCandidate", [index]);
         }
 
         function debugKeyList() : string {

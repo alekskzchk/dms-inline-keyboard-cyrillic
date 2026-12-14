@@ -361,6 +361,29 @@ Item {
 
     // 模拟一次点击 / 长按：target 决定点哪个控件，a / b 是各自的参数。
     // 全部走控件自己的 tapAt()，和手指是同一条路径。
+    // 本地补全的状态：当前前缀、词典条数、前几条建议
+    function debugAutocomplete() : string {
+        if (!controller.devMode)
+            return "dev mode off";
+
+        const s = controller.localSuggestions || [];
+        const words = controller.ruWords || [];
+        return "word=" + controller.typedWord + " words=" + words.length + " n=" + s.length + " first=" + (s.length > 0 ? s[0] : "-");
+    }
+
+    // 选中顶上候选栏的第 index 项（本地补全和 fcitx 候选都走这里）
+    function debugSelectCandidate(index: int) : string {
+        if (!controller.devMode)
+            return "dev mode off";
+
+        const card = controller.activeCard;
+        if (!card)
+            return "no-card";
+
+        card.selectCandidate(index);
+        return "INLINE_KEYBOARD_SELECT:" + index;
+    }
+
     function debugTap(target: string, a: string, b: int) : string {
         if (!controller.devMode)
             return "dev mode off";
