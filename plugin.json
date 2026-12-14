@@ -1,8 +1,8 @@
 {
     "id": "inlineKeyboard",
     "name": "Inline Keyboard",
-    "description": "On-screen touch keyboard for DMS with fcitx5 candidates drawn in-keyboard. Optional: candidates and the input-method switcher need the separately built fcitx5 addon; the touchpad page needs the separately built dms-vtpad-helper (uinput); optional voice input shells out to fcitx5-vinput's CLI. Input-method switching goes through busctl (systemd) over D-Bus. Bilingual keycaps (Latin/Cyrillic) follow the niri keyboard-layout group.",
-    "version": "0.3.2",
+    "description": "On-screen touch keyboard for DMS with fcitx5 candidates drawn in-keyboard. Optional: candidates and the input-method switcher need the separately built fcitx5 addon; the touchpad page needs the separately built dms-vtpad-helper (uinput); optional voice input shells out to fcitx5-vinput's CLI. Input-method switching goes through busctl (systemd) over D-Bus. Bilingual keycaps (Latin/Cyrillic) follow the niri keyboard-layout group. Includes local Russian word completion, a Russian UI translation and an optional key click sound.",
+    "version": "0.3.3",
     "license": "GPL-3.0-only",
     "author": "LilFishyChan (fork: Alexey Kozachuk)",
     "icon": "keyboard",

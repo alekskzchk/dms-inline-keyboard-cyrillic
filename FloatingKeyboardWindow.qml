@@ -45,6 +45,7 @@ PanelWindow {
     // 当前键盘布局（daemon 按设置传进来）：phone / kb75
     property string layoutId: "phone"
     property bool altAlphabet: false
+    property bool keySound: false
     property bool dockFill: true
     // 触控板后端是否可用（daemon 传进来）
     property bool touchpadBackendUp: false
@@ -197,6 +198,7 @@ PanelWindow {
 
         layoutId: root.layoutId
         altAlphabet: root.altAlphabet
+        keySound: root.keySound
         onOpacityAdjusted: (bg, key) => {
             return root.opacityAdjusted(bg, key);
         }

@@ -409,6 +409,14 @@ PluginSettings {
         }
 
         PluginSettingRow {
+            settingKey: "keySound"
+            pluginRoot: root
+            defaultValue: false
+            text: I18n.trFor("inlineKeyboard", "Key click sound")
+            description: I18n.trFor("inlineKeyboard", "Plays a short click when a key is pressed. Needs a running PipeWire or PulseAudio server.")
+        }
+
+        PluginSettingRow {
             settingKey: "blockTtySwitch"
             pluginRoot: root
             defaultValue: true

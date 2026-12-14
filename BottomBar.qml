@@ -113,7 +113,8 @@ Item {
         iconColor: controller.fg
         backgroundColor: "transparent"
         stateColor: controller.fg
-        tooltipText: controller.tooltips ? (handleBar.touchpadMode ? I18n.trFor("inlineKeyboard", "Back to keyboard") : I18n.trFor("inlineKeyboard", "Cycle input method")) : ""
+        // 没有 fcitx 输入法时这一键换的是 xkb 组，提示也跟着变的才对
+        tooltipText: controller.tooltips ? (handleBar.touchpadMode ? I18n.trFor("inlineKeyboard", "Back to keyboard") : (controller.imRows.length > 0 ? I18n.trFor("inlineKeyboard", "Cycle input method") : I18n.trFor("inlineKeyboard", "Switch layout"))) : ""
 
         // 长按开选择器，短按循环切换；按钮自己不带长按，按住计时器判定
         property bool longFired: false

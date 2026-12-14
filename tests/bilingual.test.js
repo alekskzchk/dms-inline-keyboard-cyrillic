@@ -72,3 +72,32 @@ test("layouts: каждая латинская буква имеет русск�
     assert.strictEqual(codes[30], "ф");
     assert.strictEqual(codes[50], "ь");
 });
+
+test("view: цифры в кириллице берут верхний уровень из ruS", () => {
+    const v = Bilingual.view({ l: "3", s: "#", c: 4, ru: "3", ruS: "№" }, true);
+    assert.strictEqual(v.s, "№");
+    assert.strictEqual(v.alt, "3");
+});
+
+test("view: буква в кириллице не тянет ruS, верхний уровень даёт Shift", () => {
+    const v = Bilingual.view({ l: "[", s: "{", c: 26, ru: "х", ruS: "Х" }, true);
+    assert.strictEqual(v.l, "х");
+    assert.strictEqual(v.s, undefined);
+    assert.strictEqual(v.altS, "{");
+});
+
+test("layouts: у цифр 3/4/6/7 есть ruS, у остальных цифр нет", () => {
+    const Layout = loadLib("layouts/phone.js");
+    const byCode = {};
+    for (const page of Object.keys(Layout.rows))
+        for (const e of Layout.layoutFlat(page))
+            if (e.key.k === "char")
+                byCode[e.key.c] = e.key;
+
+    assert.strictEqual(byCode[4].ruS, "№");
+    assert.strictEqual(byCode[5].ruS, ";");
+    assert.strictEqual(byCode[7].ruS, ":");
+    assert.strictEqual(byCode[8].ruS, "?");
+    assert.strictEqual(byCode[53].ruS, ",");
+    assert.strictEqual(byCode[2].ruS, undefined);
+});

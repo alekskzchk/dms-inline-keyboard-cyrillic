@@ -85,6 +85,10 @@ No `ruS` is stored — a real Shift press produces the Cyrillic upper level itse
 does the swap (`view(data, altAlphabet)`) and decides whether a layout is Cyrillic by name
 (`detectCyrillic(names, idx)`).
 
+Shift level differs by language on the digit row and on punctuation: `ruS` holds the
+Cyrillic upper-level glyph (`№ ; : ?`), and the corner label shows the other alphabet's
+glyph for the level that is currently active.
+
 The group is tracked in `InlineKeyboardDaemon.qml` from niri's IPC event stream
 (`niri msg --json event-stream`: `KeyboardLayoutsChanged` gives the names, `KeyboardLayoutSwitched`
 the index). Without niri (or when the stream keeps dying) the plugin stays on Latin and everything

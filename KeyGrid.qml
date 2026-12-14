@@ -1,6 +1,7 @@
 // 键位网格：绝对定位（同一行可能有跨行键，用 Grid/Row 反而要写一堆特例）。
 // 空格键中间叠当前输入法标识，点击仍是空格键。
 import QtQuick
+import Quickshell.Io
 import "modifiers.js" as Modifiers
 import qs.Common
 import qs.Widgets
@@ -14,6 +15,31 @@ Item {
     required property var controller
     readonly property var c: controller
     property var pendingTap: null
+    // 按键音：开关来自设置（卡片 keySound），这里只负责按需播一下
+    readonly property bool soundEnabled: grid.c.keySound === true
+    readonly property string soundPath: String(Qt.resolvedUrl("sounds/key-click.wav")).replace("file://", "")
+    property real lastSoundAt: 0
+
+    // 一次按键一声。太密（长按连发、双指连点）就跳过，避免排队成噪音。
+    function playClick() {
+        if (!soundEnabled)
+            return ;
+
+        const now = Date.now();
+        if (now - lastSoundAt < 25 || soundProc.running)
+            return ;
+
+        lastSoundAt = now;
+        soundProc.running = true;
+    }
+
+    Process {
+        id: soundProc
+
+        // pw-play 优先，没有 PipeWire 客户端时退回 PulseAudio 的 paplay；两个都没有就静音。
+        command: ["sh", "-c", "command -v pw-play >/dev/null && exec pw-play --volume=0.35 \"$0\" || exec paplay \"$0\"", grid.soundPath]
+        running: false
+    }
 
     function keyItemFor(label) {
         if (!label)
@@ -174,6 +200,7 @@ Item {
                 // 按下 / 松开 / 点击各自成一个函数：手势直接调用，模拟点击也调它们，两条路共用同一份逻辑（长按重复、修饰键状态、涟漪都不会漏）
                 function pressAt(px, py) {
                     keyItem.pressRipple(px, py);
+                    grid.playClick();
                     if (repeatable) {
                         // 普通键：只发 down。走真键的键由系统的 auto-repeat 负责；
                         // 走输入法直通的键（退格/Del）系统不管，靠下面的定时器重发。

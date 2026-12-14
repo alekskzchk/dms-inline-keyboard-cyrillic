@@ -1,0 +1,17 @@
+Inline Keyboard — сторонние данные и ресурсы
+=============================================
+
+sounds/key-click.wav
+    Синтезирован для этого плагина (короткий щелчок, 12 мс, 44.1 кГц, моно).
+    Авторские права не заявляются, распространяется вместе с плагином по GPL-3.0.
+
+autocomplete/ru_words.txt
+    Список русских слов в порядке убывания частоты, получен из проекта
+    FrequencyWords: https://github.com/hermitdave/FrequencyWords
+    (content/2018/ru/ru_50k.txt), автор Hermit Dave и контрибьюторы,
+    лицензия Creative Commons Attribution-ShareAlike 4.0 International
+    (CC BY-SA 4.0): https://creativecommons.org/licenses/by-sa/4.0/
+
+    Из исходного списка оставлены первые 30 000 слов, приведены к нижнему
+    регистру, отброшены небуквенные варианты и дубликаты. Файл данных
+    распространяется на условиях CC BY-SA 4.0; код плагина — по GPL-3.0.

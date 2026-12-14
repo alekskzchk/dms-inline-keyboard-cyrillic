@@ -66,11 +66,13 @@ Item {
         if (kind !== "char" || !pairData.alt)
             return "";
 
+        // 另一套语言在当前 shift 档位上的字：数字行的 3/№、4/; 这类只有上档才不同
+        const altWanted = (shiftActive && pairData.altS) ? pairData.altS : pairData.alt;
         const current = (shiftActive && pairData.s) ? pairData.s : pairData.l;
-        if (current === pairData.alt)
+        if (current === altWanted)
             return "";
 
-        return isLetter ? (upperMode ? pairData.alt.toUpperCase() : pairData.alt.toLowerCase()) : pairData.alt;
+        return isLetter ? (upperMode ? altWanted.toUpperCase() : altWanted.toLowerCase()) : altWanted;
     }
     // 双标签键：**当前会输入的那个**用大字号（和字母键一样），另一个小字。
     // 判断按「当前生效的那一份」来：Fn 层看 fn，否则看外层。

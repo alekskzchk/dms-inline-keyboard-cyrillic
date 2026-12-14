@@ -23,6 +23,12 @@ function detectCyrillic(names, idx) {
     return /russ|рус/i.test(name);
 }
 
+function isLetterChar(c) {
+    return typeof c === "string" && /^[A-Za-zА-Яа-яЁё]$/.test(c);
+}
+
+// altAlphabet = 当前是西里尔层。
+// 字母层不单独带 ruS：真实 Shift 按住时 xkb 自己给大写，这里再画一份只会和 Shift 的大字打架。
 function view(data, altAlphabet) {
     const src = data || {};
     const hasRu = src.ru !== undefined && src.ru !== "";
@@ -30,26 +36,30 @@ function view(data, altAlphabet) {
         return {
             "l": src.l,
             "s": src.s,
-            "alt": ""
+            "alt": "",
+            "altS": ""
         };
     }
     if (altAlphabet) {
         return {
             "l": src.ru,
-            "s": undefined,
-            "alt": src.l || ""
+            "s": isLetterChar(src.ru) ? undefined : (src.ruS !== undefined ? src.ruS : src.s),
+            "alt": src.l || "",
+            "altS": src.s || ""
         };
     }
     return {
         "l": src.l,
         "s": src.s,
-        "alt": src.ru
+        "alt": src.ru,
+        "altS": src.ruS || ""
     };
 }
 
 if (typeof module !== "undefined" && module.exports) {
     module.exports = {
         detectCyrillic: detectCyrillic,
+        isLetterChar: isLetterChar,
         view: view
     };
 }

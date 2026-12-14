@@ -5,7 +5,10 @@ import QtQuick
 import Quickshell
 import Quickshell.Io
 import "actions.js" as Actions
+import "autocomplete.js" as Autocomplete
 import "data.js" as Data
+import "layouts/kb75.js" as Layout75
+import "layouts/phone.js" as LayoutPhone
 import "layouts/bilingual.js" as Bilingual
 import "layouts/resize.js" as Resize
 import "layouts/specialKeys.js" as SpecialKeys
@@ -38,6 +41,8 @@ PluginComponent {
     // 只提供只读诊断和模拟操作，不提供执行任意命令的能力。
     property bool debugModeSetting: PluginService.loadPluginData(root.pluginId, "debugMode", false)
     readonly property bool devMode: root.debugModeSetting || Quickshell.env("INLINE_KEYBOARD_DEV") === "1"
+    // 按键音：设置项，改动即时生效（和 modifierMode 一样走 reloadSettings 回读）
+    property bool keySound: PluginService.loadPluginData(root.pluginId, "keySound", false)
     // 键盘布局：phone = 15 单位 × 5 行（两页）/ kb75 = 16 单位 × 6 行（单页）
     // 普通属性 + 在 reloadSettings() 里回读，和 modifierMode / tooltips 这些设置项走同一条路：
     // 靠「pluginData 绑定」更新的话，pluginData 不带通知时就会变成「保存了但不生效」
@@ -86,7 +91,49 @@ PluginComponent {
         return Number.isFinite(raw) ? Math.min(200, Math.max(20, Math.round(raw))) : 60;
     }
     // fcitx5 状态实际存在 FcitxBridge 里，这里 alias 给卡片和窗口用
-    readonly property alias fcitxCandidates: fcitxBridge.candidates
+    // 本地 автодополнение: fcitx5 没有候选时拿词典补上，顶上那一条候选栏照样能用
+    property var ruWords: []
+    // 当前正在输入的单词（只由屏幕键盘累积，物理键盘打的不算）
+    property string typedWord: ""
+    readonly property var localSuggestions: Autocomplete.suggest(root.ruWords, root.typedWord, 6)
+    readonly property bool usingLocalSuggestions: (fcitxBridge.candidates ? fcitxBridge.candidates.length : 0) === 0 && root.localSuggestions.length > 0
+    readonly property var fcitxCandidates: {
+        const f = fcitxBridge.candidates;
+        return (f && f.length > 0) ? f : root.localSuggestions;
+    }
+    // 字母 → evdev код: берём из раскладок, чтобы не держать вторую таблицу
+    readonly property var letterCodes: {
+        const map = {};
+        const mods = [LayoutPhone, Layout75];
+        for (let m = 0; m < mods.length; m++) {
+            const pages = Object.keys(mods[m].rows);
+            for (let p = 0; p < pages.length; p++) {
+                const flat = mods[m].layoutFlat(pages[p]);
+                for (let i = 0; i < flat.length; i++) {
+                    const k = flat[i].key;
+                    if (k.k !== "char")
+                        continue;
+                    if (k.ru && /^[а-яё]$/.test(k.ru))
+                        map[k.ru] = k.c;
+                    if (typeof k.l === "string" && /^[A-Z]$/.test(k.l))
+                        map[k.l.toLowerCase()] = k.c;
+                }
+            }
+        }
+        return map;
+    }
+
+    FileView {
+        id: wordsFile
+
+        path: Qt.resolvedUrl("autocomplete/ru_words.txt")
+        printErrors: false
+        onLoaded: {
+            const list = text().split("\n");
+            root.ruWords = list.filter(w => w.length > 1);
+        }
+        onLoadFailed: console.warn("inlineKeyboard: не удалось загрузить словарь автодополнения")
+    }
     readonly property alias fcitxCandidateComments: fcitxBridge.candidateComments
     readonly property alias fcitxPreedit: fcitxBridge.preedit
     // 预编辑光标位置（字符串下标）：方向键移动预编辑时跟着变
@@ -150,7 +197,7 @@ PluginComponent {
             root.setAutoShow(!root.autoShow);
         },
         "nextIm": function() {
-            root.cycleIm();
+            root.nextLanguage();
         },
         "clipboard": function() {
             root.runCommand(["dms", "ipc", "call", "clipboard", "toggle"]);
@@ -381,6 +428,8 @@ PluginComponent {
     function handleKeyDown(keyData) {
         if (!keyData)
             return ;
+
+        root.typedWord = Autocomplete.updateBuffer(root.typedWord, keyData);
 
         if (root.hideOnScreenshot && keyData.c === 99) {
             // 先按下再收键盘：反过来的话窗口已经没了，keyUp 永远发不出去，
@@ -898,7 +947,28 @@ PluginComponent {
     // 设置页改完立刻生效。
     // 值没变就不写，避免 Repeater 被无谓重建（拖动刚结束那一下尤其明显）。
     function selectCandidateByIndex(index) {
+        if (root.usingLocalSuggestions) {
+            root.commitSuggestion(index);
+            return ;
+        }
         fcitxBridge.selectCandidate(index);
+    }
+
+    // 选一条本地补全：只补差值，前缀已经在输入框里了
+    function commitSuggestion(index) {
+        const word = root.localSuggestions[index];
+        if (!word)
+            return ;
+
+        const tail = Autocomplete.suffixFor(word, root.typedWord);
+        for (let i = 0; i < tail.length; i++) {
+            const ch = tail[i];
+            const code = root.letterCodes[ch];
+            if (!code)
+                continue;
+            keyRouter.injectKey(code, ch, "char");
+        }
+        root.typedWord = word;
     }
 
     function reloadSettings() {
@@ -946,6 +1016,11 @@ PluginComponent {
 
         }
         root.applyActionSettings();
+        // 按键音：绑定拿不到通知，回读一次
+        const nextKeySound = PluginService.loadPluginData(root.pluginId, "keySound", false) === true;
+        if (nextKeySound !== root.keySound)
+            root.keySound = nextKeySound;
+
         const nextModifierMode = PluginService.loadPluginData(root.pluginId, "modifierMode", "doubleTapLock");
         if (nextModifierMode !== root.modifierMode) {
             root.modifierMode = nextModifierMode;
@@ -983,6 +1058,8 @@ PluginComponent {
     }
 
     function showKeyboard(restoreLastMode) {
+        // 换窗口/换焦点后原来的前缀已经不可信了
+        root.typedWord = "";
         // 从最小化恢复（或任何途径打开键盘）都要退出最小化，否则小圆按钮会和键盘同时在场
         root.minimized = false;
         const loader = root.floating ? floatingLoader : dockedLoader;
@@ -1023,6 +1100,7 @@ PluginComponent {
     }
 
     function hideKeyboard() {
+        root.typedWord = "";
         // 先记下关闭时是哪种形态，下次打开接着用（此时还没清理状态）
         const lastMode = root.minimized ? "minimized" : (root.voiceActive ? "voice" : "keys");
         root.lastSelfSaveAt = Date.now();
@@ -1115,6 +1193,22 @@ PluginComponent {
         root.pendingAscii = wantAscii;
         root.hasPendingAscii = true;
         asciiFixTimer.restart();
+    }
+
+    // 切 xkb 组：没有 fcitx 输入法时地球键走这里，否则按了也换不了语言
+    function switchXkbLayout() {
+        // 换语言后旧前缀不再是用户看到的那几个字，补全必须从头开始
+        root.typedWord = "";
+        root.runCommand(["niri", "msg", "action", "switch-layout", "next"]);
+    }
+
+    // 地球键的语义：有 fcitx 输入法清单就循环输入法，没有就直接换 xkb 组
+    function nextLanguage() {
+        if (root.imRows.length > 0) {
+            root.cycleIm();
+            return ;
+        }
+        root.switchXkbLayout();
     }
 
     // 地球键单击：循环到列表里的下一项（不只是换输入法，也覆盖 rime 的中英文态）
@@ -1502,6 +1596,7 @@ PluginComponent {
             resizeH: root.resizeH
             layoutId: root.layoutId
             altAlphabet: root.altAlphabet
+            keySound: root.keySound
             baseKbWidth: root.baseKbWidth
             baseKbHeight: root.baseKbHeight
             onResizeCommitRequested: root.commitResize()
@@ -1569,7 +1664,7 @@ PluginComponent {
             onActivateStatusRequested: (name) => {
                 return root.activateStatus(name);
             }
-            onImCycleRequested: root.cycleIm()
+            onImCycleRequested: root.nextLanguage()
             onSelectCandidateRequested: (index) => {
                 return root.selectCandidateByIndex(index);
             }
@@ -1634,6 +1729,7 @@ PluginComponent {
             resizeH: root.resizeH
             layoutId: root.layoutId
             altAlphabet: root.altAlphabet
+            keySound: root.keySound
             baseKbWidth: root.baseKbWidth
             baseKbHeight: root.baseKbHeight
             onResizeCommitRequested: root.commitResize()
@@ -1695,7 +1791,7 @@ PluginComponent {
             onActivateStatusRequested: (name) => {
                 return root.activateStatus(name);
             }
-            onImCycleRequested: root.cycleIm()
+            onImCycleRequested: root.nextLanguage()
             onSelectCandidateRequested: (index) => {
                 return root.selectCandidateByIndex(index);
             }

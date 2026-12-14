@@ -9,14 +9,14 @@ var rows = {
     page1: [
         // 数字行（Fn 层：Esc / F1–F12）
         [
-            {k: "char", l: "`", s: "~", c: 41, ru: "ё", fn: {l: "Esc", c: 1}},
+            {k: "char", l: "`", s: "~", c: 41, ruS: "Ё", ru: "ё", fn: {l: "Esc", c: 1}},
             {k: "char", l: "1", s: "!", c: 2, fn: {l: "F1", c: 59}},
             {k: "char", l: "2", s: "@", c: 3, fn: {l: "F2", c: 60}},
-            {k: "char", l: "3", s: "#", c: 4, fn: {l: "F3", c: 61}},
-            {k: "char", l: "4", s: "$", c: 5, fn: {l: "F4", c: 62}},
+            {k: "char", l: "3", s: "#", c: 4, ru: "3", ruS: "№", fn: {l: "F3", c: 61}},
+            {k: "char", l: "4", s: "$", c: 5, ru: "4", ruS: ";", fn: {l: "F4", c: 62}},
             {k: "char", l: "5", s: "%", c: 6, fn: {l: "F5", c: 63}},
-            {k: "char", l: "6", s: "^", c: 7, fn: {l: "F6", c: 64}},
-            {k: "char", l: "7", s: "&", c: 8, fn: {l: "F7", c: 65}},
+            {k: "char", l: "6", s: "^", c: 7, ru: "6", ruS: ":", fn: {l: "F6", c: 64}},
+            {k: "char", l: "7", s: "&", c: 8, ru: "7", ruS: "?", fn: {l: "F7", c: 65}},
             {k: "char", l: "8", s: "*", c: 9, fn: {l: "F8", c: 66}},
             {k: "char", l: "9", s: "(", c: 10, fn: {l: "F9", c: 67}},
             {k: "char", l: "0", s: ")", c: 11, fn: {l: "F10", c: 68}},
@@ -31,7 +31,7 @@ var rows = {
             {k: "char", l: "R", c: 19, ru: "к"}, {k: "char", l: "T", c: 20, ru: "е"}, {k: "char", l: "Y", c: 21, ru: "н"},
             {k: "char", l: "U", c: 22, ru: "г"}, {k: "char", l: "I", c: 23, ru: "ш"}, {k: "char", l: "O", c: 24, ru: "щ"},
             {k: "char", l: "P", c: 25, ru: "з"},
-            {k: "char", l: "[", s: "{", c: 26, ru: "х"}, {k: "char", l: "]", s: "}", c: 27, ru: "ъ"},
+            {k: "char", l: "[", s: "{", c: 26, ruS: "Х", ru: "х"}, {k: "char", l: "]", s: "}", c: 27, ruS: "Ъ", ru: "ъ"},
             {k: "char", l: "\\", s: "|", c: 43, w: 1.5}
         ],
         // ASDF
@@ -40,7 +40,7 @@ var rows = {
             {k: "char", l: "A", c: 30, ru: "ф"}, {k: "char", l: "S", c: 31, ru: "ы"}, {k: "char", l: "D", c: 32, ru: "в"},
             {k: "char", l: "F", c: 33, ru: "а"}, {k: "char", l: "G", c: 34, ru: "п"}, {k: "char", l: "H", c: 35, ru: "р"},
             {k: "char", l: "J", c: 36, ru: "о"}, {k: "char", l: "K", c: 37, ru: "л"}, {k: "char", l: "L", c: 38, ru: "д"},
-            {k: "char", l: ";", s: ":", c: 39, ru: "ж"}, {k: "char", l: "'", s: "\"", c: 40, ru: "э"},
+            {k: "char", l: ";", s: ":", c: 39, ruS: "Ж", ru: "ж"}, {k: "char", l: "'", s: "\"", c: 40, ruS: "Э", ru: "э"},
             {k: "key", l: "Enter", c: 28, w: 2.25}
         ],
         // ZXCV
@@ -49,8 +49,8 @@ var rows = {
             {k: "char", l: "Z", c: 44, ru: "я"}, {k: "char", l: "X", c: 45, ru: "ч"}, {k: "char", l: "C", c: 46, ru: "с"},
             {k: "char", l: "V", c: 47, ru: "м"}, {k: "char", l: "B", c: 48, ru: "и"}, {k: "char", l: "N", c: 49, ru: "т"},
             {k: "char", l: "M", c: 50, ru: "ь"},
-            {k: "char", l: ",", s: "<", c: 51, ru: "б"}, {k: "char", l: ".", s: ">", c: 52, ru: "ю"},
-            {k: "char", l: "/", s: "?", c: 53, ru: "."},
+            {k: "char", l: ",", s: "<", c: 51, ruS: "Б", ru: "б"}, {k: "char", l: ".", s: ">", c: 52, ruS: "Ю", ru: "ю"},
+            {k: "char", l: "/", s: "?", c: 53, ruS: ",", ru: "."},
             {k: "shift", l: "Shift", w: 2.75}
         ],
         // 底行：Ctrl Win Alt 空格 Fn 表情 第二页

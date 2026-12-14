@@ -37,6 +37,7 @@ PanelWindow {
     // 当前键盘布局（daemon 按设置传进来）：phone / kb75
     property string layoutId: "phone"
     property bool altAlphabet: false
+    property bool keySound: false
     // 停靠时是否横向铺满屏幕
     property bool dockFill: true
     // 触控板后端是否可用（daemon 传进来）
@@ -171,6 +172,7 @@ PanelWindow {
         anchors.bottom: parent.bottom
         layoutId: root.layoutId
         altAlphabet: root.altAlphabet
+        keySound: root.keySound
         unit: metrics.unit
         keyH: metrics.keyH
         gap: metrics.gap

@@ -27,6 +27,8 @@ Rectangle {
     property string layoutId: "phone"
     // 当前 xkb 布局是西里尔（俄文）：键帽大字用俄文，拉丁字母缩到角落
     property bool altAlphabet: false
+    // 按键音（设置里的开关）
+    property bool keySound: false
     readonly property var layoutModule: root.layoutId === "kb75" ? Layout75 : LayoutPhone
     // 尺寸（由窗口按屏幕宽度/用户设置算好后传进来）
     property real unit: 63

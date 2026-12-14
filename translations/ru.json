@@ -1,0 +1,503 @@
+{
+  "75% (single page)": {
+    "75% (single page)": "75% (одна страница)"
+  },
+  "Action slot": {
+    "Action slot": "Слот действия"
+  },
+  "Actions": {
+    "Actions": "Действия"
+  },
+  "Active while held": {
+    "Active while held": "Активно, пока удерживается"
+  },
+  "Activities": {
+    "Activities": "Обзор"
+  },
+  "Add": {
+    "Add": "Добавить"
+  },
+  "Add a custom action": {
+    "Add a custom action": "Добавить своё действие"
+  },
+  "All": {
+    "All": "Все"
+  },
+  "Always show the preedit in the keyboard": {
+    "Always show the preedit in the keyboard": "Всегда показывать предпросмотр набора в клавиатуре"
+  },
+  "Animals & Nature": {
+    "Animals & Nature": "Животные и природа"
+  },
+  "Appearance": {
+    "Appearance": "Внешний вид"
+  },
+  "Arrows": {
+    "Arrows": "Стрелки"
+  },
+  "Auto show": {
+    "Auto show": "Автопоказ"
+  },
+  "Avoid windows": {
+    "Avoid windows": "Не перекрывать окна"
+  },
+  "Avoid windows when docked": {
+    "Avoid windows when docked": "Не перекрывать окна в доке"
+  },
+  "Back": {
+    "Back": "Назад"
+  },
+  "Back to keyboard": {
+    "Back to keyboard": "К клавиатуре"
+  },
+  "Background opacity": {
+    "Background opacity": "Прозрачность фона"
+  },
+  "Behaviour": {
+    "Behaviour": "Поведение"
+  },
+  "Block Ctrl+Alt+F1-F12": {
+    "Block Ctrl+Alt+F1-F12": "Блокировать Ctrl+Alt+F1–F12"
+  },
+  "Border width for the keys and the keyboard card. 0 draws no border.": {
+    "Border width for the keys and the keyboard card. 0 draws no border.": "Толщина рамки клавиш и карточки клавиатуры. 0 — без рамки."
+  },
+  "Box drawing": {
+    "Box drawing": "Псевдографика"
+  },
+  "Built-in actions can only be hidden; the ones you add can be removed.": {
+    "Built-in actions can only be hidden; the ones you add can be removed.": "Встроенные действия можно только скрыть, добавленные — удалить."
+  },
+  "Button tooltips": {
+    "Button tooltips": "Подсказки кнопок"
+  },
+  "Cancel": {
+    "Cancel": "Отмена"
+  },
+  "Cannot insert text: install the fcitx5 addon (inline-keyboard-status)": {
+    "Cannot insert text: install the fcitx5 addon (inline-keyboard-status)": "Не удалось вставить текст: установите дополнение fcitx5 (inline-keyboard-status)"
+  },
+  "Clipboard": {
+    "Clipboard": "Буфер обмена"
+  },
+  "Collapse button minimizes": {
+    "Collapse button minimizes": "Кнопка «свернуть» сворачивает в кнопку"
+  },
+  "Collapse candidates": {
+    "Collapse candidates": "Свернуть кандидатов"
+  },
+  "Collapse keyboard": {
+    "Collapse keyboard": "Свернуть клавиатуру"
+  },
+  "Command": {
+    "Command": "Команда"
+  },
+  "Compact (two pages)": {
+    "Compact (two pages)": "Компактная (две страницы)"
+  },
+  "Compact: 15 units per row, two pages. 75%: 16 units, one page with the F row, the nav column and the arrow keys always visible.": {
+    "Compact: 15 units per row, two pages. 75%: 16 units, one page with the F row, the nav column and the arrow keys always visible.": "Компактная: 15 единиц в ряду, две страницы. 75%: 16 единиц, одна страница с рядом F, колонкой навигации и стрелками."
+  },
+  "Confirm": {
+    "Confirm": "Подтвердить"
+  },
+  "Connected — candidates, preedit and the globe switcher are live": {
+    "Connected — candidates, preedit and the globe switcher are live": "Подключено — кандидаты, предпросмотр и переключатель работают"
+  },
+  "Copied — long press the text field to paste": {
+    "Copied — long press the text field to paste": "Скопировано — нажмите и удерживайте поле ввода, чтобы вставить"
+  },
+  "Copy install commands": {
+    "Copy install commands": "Скопировать команды установки"
+  },
+  "Copy is still finishing, try again": {
+    "Copy is still finishing, try again": "Копирование ещё не завершилось, повторите"
+  },
+  "Copy update commands": {
+    "Copy update commands": "Скопировать команды обновления"
+  },
+  "Could not copy to clipboard": {
+    "Could not copy to clipboard": "Не удалось скопировать в буфер обмена"
+  },
+  "Could not disable autostart": {
+    "Could not disable autostart": "Не удалось отключить автозапуск"
+  },
+  "Could not enable ydotoold": {
+    "Could not enable ydotoold": "Не удалось включить ydotoold"
+  },
+  "Could not start ydotoold": {
+    "Could not start ydotoold": "Не удалось запустить ydotoold"
+  },
+  "Currency": {
+    "Currency": "Валюты"
+  },
+  "Custom icon": {
+    "Custom icon": "Своя иконка"
+  },
+  "Cycle input method": {
+    "Cycle input method": "Сменить способ ввода"
+  },
+  "Debug mode": {
+    "Debug mode": "Режим отладки"
+  },
+  "Debug mode loads the plugin's debug IPC so scripts/acceptance.py can drive it: read-only diagnostics, geometry readout, and simulated taps on keys, candidates, actions and the floating toggle.\\n\\nNormal use does not need it. Turn it off again when you are done testing.": {
+    "Debug mode loads the plugin's debug IPC so scripts/acceptance.py can drive it: read-only diagnostics, geometry readout, and simulated taps on keys, candidates, actions and the floating toggle.\\n\\nNormal use does not need it. Turn it off again when you are done testing.": "Режим отладки включает отладочный IPC плагина, чтобы им управлял scripts/acceptance.py: только чтение диагностики, геометрия и имитация нажатий по клавишам, кандидатам, действиям и переключателю плавающего режима.\\n\\nВ обычной работе не нужен. Выключите после проверки."
+  },
+  "Debugging": {
+    "Debugging": "Отладка"
+  },
+  "Delay between repeated keystrokes while a key is held down.": {
+    "Delay between repeated keystrokes while a key is held down.": "Задержка между повторами при удержании клавиши."
+  },
+  "Delete": {
+    "Delete": "Удалить"
+  },
+  "Dependencies": {
+    "Dependencies": "Зависимости"
+  },
+  "Disable autostart": {
+    "Disable autostart": "Отключить автозапуск"
+  },
+  "Discard recording": {
+    "Discard recording": "Отменить запись"
+  },
+  "Edit": {
+    "Edit": "Изменить"
+  },
+  "Edit action": {
+    "Edit action": "Изменить действие"
+  },
+  "Edit actions": {
+    "Edit actions": "Изменить действия"
+  },
+  "Emoji": {
+    "Emoji": "Эмодзи"
+  },
+  "Emoji & symbols": {
+    "Emoji & symbols": "Эмодзи и символы"
+  },
+  "Empty": {
+    "Empty": "Пусто"
+  },
+  "Enable": {
+    "Enable": "Включить"
+  },
+  "Enable at login": {
+    "Enable at login": "Включать при входе"
+  },
+  "Enable autostart": {
+    "Enable autostart": "Включить автозапуск"
+  },
+  "Esc on the top-left key": {
+    "Esc on the top-left key": "Esc на левой верхней клавише"
+  },
+  "Expand": {
+    "Expand": "Развернуть"
+  },
+  "Expand candidates": {
+    "Expand candidates": "Развернуть кандидатов"
+  },
+  "Exposes the IPC that scripts/acceptance.py drives. Normal use does not need it.": {
+    "Exposes the IPC that scripts/acceptance.py drives. Normal use does not need it.": "Открывает IPC для scripts/acceptance.py. В обычной работе не нужен."
+  },
+  "Fill width": {
+    "Fill width": "На всю ширину"
+  },
+  "Flags": {
+    "Flags": "Флаги"
+  },
+  "Float": {
+    "Float": "Плавающая"
+  },
+  "Food & Drink": {
+    "Food & Drink": "Еда и напитки"
+  },
+  "Full name": {
+    "Full name": "Полное название"
+  },
+  "Hide": {
+    "Hide": "Скрыть"
+  },
+  "Hide command": {
+    "Hide command": "Скрыть команду"
+  },
+  "Hide the keyboard on PrtSc": {
+    "Hide the keyboard on PrtSc": "Скрывать клавиатуру по PrtSc"
+  },
+  "Hold and drag to customise": {
+    "Hold and drag to customise": "Удерживайте и перетаскивайте для настройки"
+  },
+  "How Backspace, Enter, Shift, Ctrl, Alt and Tab are drawn. Full names shrink to fit the key.": {
+    "How Backspace, Enter, Shift, Ctrl, Alt and Tab are drawn. Full names shrink to fit the key.": "Как рисуются Backspace, Enter, Shift, Ctrl, Alt и Tab. Полные названия уменьшаются под клавишу."
+  },
+  "How Shift / Ctrl / Alt / Win respond to touch. Caps Lock always toggles.": {
+    "How Shift / Ctrl / Alt / Win respond to touch. Caps Lock always toggles.": "Как Shift / Ctrl / Alt / Win реагируют на касание. Caps Lock всегда переключается."
+  },
+  "Icon": {
+    "Icon": "Иконка"
+  },
+  "Inline Keyboard requires: %1": {
+    "Inline Keyboard requires: %1": "Inline Keyboard требует: %1"
+  },
+  "Input method addon (fcitx5)": {
+    "Input method addon (fcitx5)": "Дополнение способа ввода (fcitx5)"
+  },
+  "Input method addon needs update": {
+    "Input method addon needs update": "Дополнение способа ввода нужно обновить"
+  },
+  "Input method list is empty — is the fcitx5 addon running?": {
+    "Input method list is empty — is the fcitx5 addon running?": "Список способов ввода пуст — запущено ли дополнение fcitx5?"
+  },
+  "Keeps the candidate when there is no pinyin": {
+    "Keeps the candidate when there is no pinyin": "Оставлять кандидата, когда нет пиньиня"
+  },
+  "Key and keyboard border": {
+    "Key and keyboard border": "Рамка клавиш и клавиатуры"
+  },
+  "Key click sound": {
+    "Key click sound": "Звук нажатия клавиш"
+  },
+  "Key opacity": {
+    "Key opacity": "Прозрачность клавиш"
+  },
+  "Key repeat interval": {
+    "Key repeat interval": "Интервал повтора клавиш"
+  },
+  "Keyboard layout": {
+    "Keyboard layout": "Раскладка клавиатуры"
+  },
+  "Keyboard page": {
+    "Keyboard page": "Страница клавиатуры"
+  },
+  "Left click": {
+    "Left click": "Левый клик"
+  },
+  "Loading…": {
+    "Loading…": "Загрузка…"
+  },
+  "Long-press candidate for pinyin": {
+    "Long-press candidate for pinyin": "Долгое нажатие на кандидата для пиньиня"
+  },
+  "Math": {
+    "Math": "Математика"
+  },
+  "Minimize": {
+    "Minimize": "Свернуть"
+  },
+  "Minimize keyboard": {
+    "Minimize keyboard": "Свернуть клавиатуру"
+  },
+  "Misc": {
+    "Misc": "Прочее"
+  },
+  "Modifier tap behaviour": {
+    "Modifier tap behaviour": "Поведение модификаторов при касании"
+  },
+  "Name": {
+    "Name": "Название"
+  },
+  "New action": {
+    "New action": "Новое действие"
+  },
+  "Next input method": {
+    "Next input method": "Следующий способ ввода"
+  },
+  "No candidates": {
+    "No candidates": "Нет кандидатов"
+  },
+  "Not applicable to the 75% layout — its first key is already Esc.": {
+    "Not applicable to the 75% layout — its first key is already Esc.": "Не применимо к раскладке 75% — первая клавиша уже Esc."
+  },
+  "Not installed — the keyboard still types, but the candidate strip stays empty": {
+    "Not installed — the keyboard still types, but the candidate strip stays empty": "Не установлено — клавиатура печатает, но полоса кандидатов будет пустой"
+  },
+  "Not installed — the touchpad page stays disabled": {
+    "Not installed — the touchpad page stays disabled": "Не установлено — страница тачпада отключена"
+  },
+  "Not running": {
+    "Not running": "Не запущено"
+  },
+  "Numbers": {
+    "Numbers": "Числа"
+  },
+  "Objects": {
+    "Objects": "Предметы"
+  },
+  "Off opens the docked keyboard.": {
+    "Off opens the docked keyboard.": "Выключено — открывается док-клавиатура."
+  },
+  "Only the on-screen PrtSc key is affected — a physical keyboard's PrtSc is handled by the compositor.": {
+    "Only the on-screen PrtSc key is affected — a physical keyboard's PrtSc is handled by the compositor.": "Касается только экранной клавиши PrtSc — PrtSc физической клавиатуры обрабатывает композитор."
+  },
+  "Opacity": {
+    "Opacity": "Прозрачность"
+  },
+  "People & Body": {
+    "People & Body": "Люди и тело"
+  },
+  "Plays a short click when a key is pressed. Needs a running PipeWire or PulseAudio server.": {
+    "Plays a short click when a key is pressed. Needs a running PipeWire or PulseAudio server.": "Короткий щелчок при нажатии клавиши. Нужен запущенный PipeWire или PulseAudio."
+  },
+  "Punctuation": {
+    "Punctuation": "Пунктуация"
+  },
+  "Redo": {
+    "Redo": "Повторить"
+  },
+  "Remove": {
+    "Remove": "Удалить"
+  },
+  "Reset size": {
+    "Reset size": "Сбросить размер"
+  },
+  "Restore keyboard": {
+    "Restore keyboard": "Вернуть клавиатуру"
+  },
+  "Right click": {
+    "Right click": "Правый клик"
+  },
+  "Save": {
+    "Save": "Сохранить"
+  },
+  "Scroll down": {
+    "Scroll down": "Прокрутить вниз"
+  },
+  "Scroll up": {
+    "Scroll up": "Прокрутить вверх"
+  },
+  "Settings": {
+    "Settings": "Настройки"
+  },
+  "Shapes": {
+    "Shapes": "Фигуры"
+  },
+  "Short": {
+    "Short": "Коротко"
+  },
+  "Show": {
+    "Show": "Показать"
+  },
+  "Show command": {
+    "Show command": "Показать команду"
+  },
+  "Show hints when hovering over keyboard buttons.": {
+    "Show hints when hovering over keyboard buttons.": "Показывать подсказки при наведении на кнопки клавиатуры."
+  },
+  "Show the keyboard when a text field gets focus.": {
+    "Show the keyboard when a text field gets focus.": "Показывать клавиатуру при фокусе в поле ввода."
+  },
+  "Shrink other windows so the keyboard does not cover them.": {
+    "Shrink other windows so the keyboard does not cover them.": "Уменьшать другие окна, чтобы клавиатура их не перекрывала."
+  },
+  "Shrink to content": {
+    "Shrink to content": "По содержимому"
+  },
+  "Size": {
+    "Size": "Размер"
+  },
+  "Smileys & Emotion": {
+    "Smileys & Emotion": "Смайлы и эмоции"
+  },
+  "Some apps draw the pinyin string inside the text field themselves; turn this on to also show it in the keyboard.": {
+    "Some apps draw the pinyin string inside the text field themselves; turn this on to also show it in the keyboard.": "Некоторые приложения сами рисуют пиньинь в поле ввода; включите, чтобы показывать его и в клавиатуре."
+  },
+  "Special key labels": {
+    "Special key labels": "Подписи специальных клавиш"
+  },
+  "Start": {
+    "Start": "Старт"
+  },
+  "Start recording": {
+    "Start recording": "Начать запись"
+  },
+  "Started": {
+    "Started": "Запущено"
+  },
+  "Stop": {
+    "Stop": "Стоп"
+  },
+  "Stop recording": {
+    "Stop recording": "Остановить запись"
+  },
+  "Submit": {
+    "Submit": "Отправить"
+  },
+  "Swap the `~ key with Esc. Fn layer keeps the other one.": {
+    "Swap the `~ key with Esc. Fn layer keeps the other one.": "Поменять клавишу `~ с Esc. В слое Fn остаётся другая."
+  },
+  "Switch layout": {
+    "Switch layout": "Сменить раскладку"
+  },
+  "Symbols": {
+    "Symbols": "Символы"
+  },
+  "Tap the mic on the right to start": {
+    "Tap the mic on the right to start": "Нажмите микрофон справа, чтобы начать"
+  },
+  "Tap to activate; any key clears it": {
+    "Tap to activate; any key clears it": "Касание включает; любая клавиша снимает"
+  },
+  "Tap to lock (tap again to unlock)": {
+    "Tap to lock (tap again to unlock)": "Касание фиксирует (ещё раз — снять)"
+  },
+  "Tap to toggle, double-tap to lock": {
+    "Tap to toggle, double-tap to lock": "Касание переключает, двойное — фиксирует"
+  },
+  "The bottom-bar collapse button shrinks the keyboard to the floating button instead of closing it.": {
+    "The bottom-bar collapse button shrinks the keyboard to the floating button instead of closing it.": "Кнопка сворачивания в нижней панели уменьшает клавиатуру до плавающей кнопки вместо закрытия."
+  },
+  "These combinations switch to a TTY at the kernel level, so the compositor cannot stop them. Keep this on unless you need to reach a TTY from the keyboard.": {
+    "These combinations switch to a TTY at the kernel level, so the compositor cannot stop them. Keep this on unless you need to reach a TTY from the keyboard.": "Эти сочетания переключают на TTY на уровне ядра, композитор их не остановит. Оставьте включённым, если не нужен TTY с клавиатуры."
+  },
+  "This key sends Super. Show it as text or an icon.": {
+    "This key sends Super. Show it as text or an icon.": "Клавиша отправляет Super. Показывать текстом или иконкой."
+  },
+  "Touchpad": {
+    "Touchpad": "Тачпад"
+  },
+  "Touchpad backend": {
+    "Touchpad backend": "Бэкенд тачпада"
+  },
+  "Travel & Places": {
+    "Travel & Places": "Путешествия и места"
+  },
+  "Turn on debug mode?": {
+    "Turn on debug mode?": "Включить режим отладки?"
+  },
+  "Undo": {
+    "Undo": "Отменить"
+  },
+  "Use the floating keyboard by default": {
+    "Use the floating keyboard by default": "По умолчанию плавающая клавиатура"
+  },
+  "Voice input": {
+    "Voice input": "Голосовой ввод"
+  },
+  "Win key label": {
+    "Win key label": "Подпись клавиши Win"
+  },
+  "[no backend]": {
+    "[no backend]": "[нет бэкенда]"
+  },
+  "autostart off": {
+    "autostart off": "автозапуск выключен"
+  },
+  "autostart on": {
+    "autostart on": "автозапуск включён"
+  },
+  "needs update": {
+    "needs update": "нужно обновить"
+  },
+  "no service": {
+    "no service": "нет службы"
+  },
+  "svg/png path": {
+    "svg/png path": "путь к svg/png"
+  },
+  "system-level": {
+    "system-level": "системный уровень"
+  },
+  "user-level": {
+    "user-level": "уровень пользователя"
+  }
+}

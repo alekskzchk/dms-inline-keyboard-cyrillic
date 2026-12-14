@@ -34,6 +34,14 @@ window.
   in the corner; switch to Russian and it inverts (needs niri — the group is read from
   `niri msg --json event-stream`). Injection itself is unaffected: characters come from
   the active xkb group either way
+- Shift symbols follow the group too: `3` reads `№`, `4` reads `;`, `6` reads `:`, `7` reads `?`,
+  and the punctuation keys show their Cyrillic pair
+- The globe key switches the xkb group when no fcitx5 input methods are configured
+  (`niri msg action switch-layout next`), and cycles input methods when they are
+- Local word completion in the candidate strip when fcitx5 has no candidates: a frequency
+  list of 30 000 Russian words, prefix match, tap a suggestion to type the rest
+  (see NOTICE for the data licence)
+- Optional key click sound (Settings → Behaviour), played through `pw-play`/`paplay`
 - Multi-touch: two fingers tapping two keys at once both register
 - Candidates, preedit and input-method state are drawn **inside** the keyboard —
   no separate popup window; long preedit elides from the front
@@ -45,6 +53,11 @@ window.
   A small uinput backend reports raw fingers, so libinput itself provides pointer
   acceleration, tap-to-click, two-finger scroll and drag — same feel as a real
   touchpad. Without the backend the page stays disabled.
+
+**Localisation**
+
+- UI ships in English, Chinese and Russian (`translations/ru.json`); key names on the
+  keycaps stay in their hardware spelling
 
 **Layout and chrome**
 
