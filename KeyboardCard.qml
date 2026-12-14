@@ -25,6 +25,8 @@ Rectangle {
     // 当前布局（daemon 按设置传进来）：phone = 15u×5 行两页 / kb75 = 16u×6 行单页
     // QML 的 import 是静态的，两个模块都进来再按 id 取
     property string layoutId: "phone"
+    // 当前 xkb 布局是西里尔（俄文）：键帽大字用俄文，拉丁字母缩到角落
+    property bool altAlphabet: false
     readonly property var layoutModule: root.layoutId === "kb75" ? Layout75 : LayoutPhone
     // 尺寸（由窗口按屏幕宽度/用户设置算好后传进来）
     property real unit: 63

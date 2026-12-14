@@ -26,6 +26,9 @@ Item {
 
             const k = item.keyData;
             const labels = [k.l];
+            // 俄文层也要能按标签找到键（调试 IPC / 脚本按当前大字找键）
+            if (k.ru)
+                labels.push(k.ru);
             if (k.fn && k.fn.l)
                 labels.push(k.fn.l);
 
@@ -131,6 +134,8 @@ Item {
             borderWidth: grid.c.borderWidth
             span: modelData.rs
             fnActive: grid.c.fnActive
+            // 当前 xkb 布局不是拉丁时，键帽大字换成西里尔、角落放拉丁
+            altAlphabet: grid.c.altAlphabet === undefined ? false : grid.c.altAlphabet
             // 字母大小写：shift 激活 / caps 锁定 → 大写
             // 字母大写：Caps 单独生效，Shift 反转 Caps（两个都开时回到小写，和标准键盘一致）
             upperMode: ((grid.c.modifierStates.shift || 0) > 0) !== ((grid.c.modifierStates.caps || 0) > 0)

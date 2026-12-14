@@ -70,6 +70,28 @@ Both modules expose the same surface (`rowUnits` / `pageRows()` / `layoutFlat()`
 and picks one by `layoutId` (`layoutModule`) — imports are static in QML, a module cannot be chosen
 at runtime.
 
+### Bilingual keycaps (Latin + Cyrillic)
+
+Key injection is evdev-only (`ydotool`), so the character a key produces is decided by the active
+xkb group, not by the label. The labels follow the group so the on-screen keyboard matches what is
+actually typed:
+
+- **Primary label** = the alphabet of the current xkb layout.
+- **Corner label** (small, top right) = the other alphabet, so both remain readable.
+
+Data lives in the layout modules: `l` / `s` are the Latin lower/upper levels, `ru` is the Cyrillic
+lower level (letters and the punctuation keys whose Cyrillic glyph differs: `` ` `` `[ ] ; ' , . /`).
+No `ruS` is stored — a real Shift press produces the Cyrillic upper level itself. `layouts/bilingual.js`
+does the swap (`view(data, altAlphabet)`) and decides whether a layout is Cyrillic by name
+(`detectCyrillic(names, idx)`).
+
+The group is tracked in `InlineKeyboardDaemon.qml` from niri's IPC event stream
+(`niri msg --json event-stream`: `KeyboardLayoutsChanged` gives the names, `KeyboardLayoutSwitched`
+the index). Without niri (or when the stream keeps dying) the plugin stays on Latin and everything
+else works as before. New `ru` values must be lowercase single Cyrillic characters — a unit test
+asserts coverage and shape (`tests/bilingual.test.js`).
+
+
 
 ## Press feedback
 

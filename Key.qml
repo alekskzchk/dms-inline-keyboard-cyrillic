@@ -4,6 +4,7 @@
 import QtQuick
 import QtQuick.Effects
 import "alpha.js" as Alpha
+import "layouts/bilingual.js" as Bilingual
 import "layouts/specialKeys.js" as SpecialKeys
 import qs.Common
 import qs.DCommon.Widgets
@@ -30,6 +31,8 @@ Item {
     property real keyOpacity: 1
     // 字母是否大写：shift 激活 / caps 锁定时为 true（默认小写）
     property bool upperMode: false
+    // 当前 xkb 布局是西里尔（俄文）时大写用俄文字母，另一套字缩在角落
+    property bool altAlphabet: false
     // 只表示 Shift 按下（不含 Caps）：符号键的上下档和 Enter→Del 这类替代键都只看它，
     // Caps 只让字母大写，不翻符号键（标准键盘行为）
     property bool shiftActive: false
@@ -44,22 +47,33 @@ Item {
     readonly property real wUnits: keyData.w || 1
     readonly property bool isSpacer: kind === "spacer"
     readonly property bool useFn: fnActive && !!keyData.fn
-    // 单个字母的字符键：默认小写，shift/caps 时大写
-    readonly property bool isLetter: kind === "char" && !!keyData.l && /^[A-Za-z]$/.test(keyData.l)
+    // 当前生效的标签层：Fn 层看 fn，否则看外层；再按当前 xkb 布局挑语言
+    readonly property var baseData: (useFn && keyData.fn) ? keyData.fn : keyData
+    readonly property var pairData: Bilingual.view(root.baseData, root.altAlphabet)
+    // 单个字母的字符键（拉丁或西里尔）：默认小写，shift/caps 时大写
+    readonly property bool isLetter: kind === "char" && !!pairData.l && /^[A-Za-zА-Яа-яЁё]$/.test(pairData.l)
     // 有上下档两个标签的键（1/!、;/: …）
     readonly property bool hasShiftPair: kind === "char" && !!pairData.s
     readonly property string mainLabel: {
-        if (useFn)
-            return keyData.fn.l;
-
         if (isLetter)
-            return upperMode ? keyData.l.toUpperCase() : keyData.l.toLowerCase();
+            return upperMode ? pairData.l.toUpperCase() : pairData.l.toLowerCase();
 
-        return keyData.l || "";
+        return pairData.l || "";
+    }
+    // 另一套语言的那一个字，画在键帽右上角。
+    // 只给有 ru 的字符键，且那一个字必须和当前语言打出来的不同（数字行的 1 和 1 就别画了）
+    readonly property string altLabel: {
+        if (kind !== "char" || !pairData.alt)
+            return "";
+
+        const current = (shiftActive && pairData.s) ? pairData.s : pairData.l;
+        if (current === pairData.alt)
+            return "";
+
+        return isLetter ? (upperMode ? pairData.alt.toUpperCase() : pairData.alt.toLowerCase()) : pairData.alt;
     }
     // 双标签键：**当前会输入的那个**用大字号（和字母键一样），另一个小字。
     // 判断按「当前生效的那一份」来：Fn 层看 fn，否则看外层。
-    readonly property var pairData: (useFn && keyData.fn) ? keyData.fn : keyData
     readonly property string pairBig: hasShiftPair ? (shiftActive ? pairData.s : pairData.l) : mainLabel
     readonly property string pairSmall: hasShiftPair ? (shiftActive ? pairData.l : pairData.s) : ""
     // 上面那行文字 / 下面那行文字
@@ -102,7 +116,7 @@ Item {
     // Shift 下的替代键：Enter 在 Shift 激活时变 Del（显示和执行都换）
     readonly property bool hasShiftVariant: !!keyData.shift && shiftActive
     // hasShiftVariant 为真时显示的是 shift 变体（Backspace→Del），那时不套特殊键样式，否则会把 Del 显示成 Backspace 的图标。
-    readonly property string labelKey: (keyData.swap && useFn && keyData.fn && keyData.fn.l) ? keyData.fn.l : keyData.l
+    readonly property string labelKey: (keyData.swap && useFn && keyData.fn && keyData.fn.l) ? keyData.fn.l : pairData.l
     readonly property var specialLook: (!hasShiftVariant && SpecialKeys.isSpecialKey(labelKey)) ? SpecialKeys.resolve(labelKey, root.specialKeyStyle, root.winKeyStyle, root.winKeyCustomIcon) : null
     readonly property string effectiveLabel: {
         if (hasShiftVariant)
@@ -279,6 +293,19 @@ Item {
                 font.weight: Font.Medium
             }
 
+        }
+
+        // 另一套语言的字母：右上角小字，比次要标签再淡一档
+        StyledText {
+            visible: root.altLabel !== ""
+            text: root.altLabel
+            anchors.right: parent.right
+            anchors.top: parent.top
+            anchors.rightMargin: Math.round(root.keyH * 0.12)
+            anchors.topMargin: Math.round(root.keyH * 0.05)
+            wrapMode: Text.NoWrap
+            font.pixelSize: Math.max(9, Math.round(root.keyH * 0.24))
+            color: Theme.withAlpha(Theme.onSurfaceVariant, Alpha.Hint)
         }
 
     }

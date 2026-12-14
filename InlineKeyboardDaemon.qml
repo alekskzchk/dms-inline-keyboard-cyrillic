@@ -6,6 +6,7 @@ import Quickshell
 import Quickshell.Io
 import "actions.js" as Actions
 import "data.js" as Data
+import "layouts/bilingual.js" as Bilingual
 import "layouts/resize.js" as Resize
 import "layouts/specialKeys.js" as SpecialKeys
 import "modifiers.js" as Modifiers
@@ -1270,6 +1271,62 @@ PluginComponent {
         modifierMode: root.modifierMode
     }
 
+    // ---- 当前 xkb 布局 ----
+    // 键帽双语用：niri IPC 的 event-stream 先推一次 KeyboardLayoutsChanged，
+    // 之后切组再来 KeyboardLayoutSwitched。没有 niri 时一直保持拉丁，不影响打字。
+    property var xkbLayoutNames: []
+    property int xkbLayoutIndex: 0
+    property int xkbLayoutRetries: 0
+    // 当前布局是不是西里尔：键帽大字跟着它走
+    readonly property bool altAlphabet: Bilingual.detectCyrillic(root.xkbLayoutNames, root.xkbLayoutIndex)
+
+    function applyXkbLayouts(info) {
+        if (!info)
+            return ;
+
+        root.xkbLayoutNames = info.names || [];
+        root.xkbLayoutIndex = info.current_idx || 0;
+    }
+
+    function handleNiriLine(line) {
+        let msg;
+        try {
+            msg = JSON.parse(line);
+        } catch (e) {
+            return ;
+        }
+        root.xkbLayoutRetries = 0;
+        if (msg.KeyboardLayoutsChanged)
+            root.applyXkbLayouts(msg.KeyboardLayoutsChanged.keyboard_layouts);
+        else if (msg.KeyboardLayoutSwitched)
+            root.xkbLayoutIndex = msg.KeyboardLayoutSwitched.idx;
+    }
+
+    // 布局事件流。断了重试几拍就放弃：别的合成器没有 niri msg 时不该无限起进程。
+    Process {
+        id: xkbLayoutStream
+
+        command: ["niri", "msg", "--json", "event-stream"]
+        running: true
+        stdout: SplitParser {
+            onRead: line => root.handleNiriLine(line)
+        }
+        onExited: {
+            root.xkbLayoutRetries += 1;
+            xkbLayoutRestart.restart();
+        }
+    }
+
+    Timer {
+        id: xkbLayoutRestart
+
+        interval: 3000
+        onTriggered: {
+            if (root.xkbLayoutRetries < 5)
+                xkbLayoutStream.running = true;
+        }
+    }
+
     // 页面键状态 → 当前页。page 键和 Shift / Ctrl 走同一套状态机，1 = 一次性（按一个键后自动回第一页）/ 2 = 锁定在第二页。
     Connections {
         function onPageStateChanged() {
@@ -1444,6 +1501,7 @@ PluginComponent {
             resizeW: root.resizeW
             resizeH: root.resizeH
             layoutId: root.layoutId
+            altAlphabet: root.altAlphabet
             baseKbWidth: root.baseKbWidth
             baseKbHeight: root.baseKbHeight
             onResizeCommitRequested: root.commitResize()
@@ -1575,6 +1633,7 @@ PluginComponent {
             resizeW: root.resizeW
             resizeH: root.resizeH
             layoutId: root.layoutId
+            altAlphabet: root.altAlphabet
             baseKbWidth: root.baseKbWidth
             baseKbHeight: root.baseKbHeight
             onResizeCommitRequested: root.commitResize()

@@ -30,6 +30,10 @@ window.
   editing keys)
 - A 75% layout is also available: 16 units × 6 rows on one page, with the F row,
   nav column and arrows always visible (Settings → Appearance)
+- Bilingual keycaps: with an English xkb group the letters read Latin with small Cyrillic
+  in the corner; switch to Russian and it inverts (needs niri — the group is read from
+  `niri msg --json event-stream`). Injection itself is unaffected: characters come from
+  the active xkb group either way
 - Multi-touch: two fingers tapping two keys at once both register
 - Candidates, preedit and input-method state are drawn **inside** the keyboard —
   no separate popup window; long preedit elides from the front
